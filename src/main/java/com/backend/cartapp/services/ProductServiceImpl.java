@@ -1,4 +1,5 @@
 package com.backend.cartapp.services;
+
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,5 +31,20 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public Product save(Product product){
         return repository.save(product);
+    }
+
+    // Método para buscar un producto por ID
+    @Override
+    @Transactional(readOnly = true)
+    public Product findById(Long id) {
+        // Uso Optional para evitar errores si no existe el producto
+        return repository.findById(id).orElse(null);
+    }
+
+    // Método para eliminar un producto por ID
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }
